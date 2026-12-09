@@ -1,0 +1,73 @@
+# Конфигурация для управляемого имитатора LLM (src/nimbus/mockllm). Используется make test:
+# короткие таймауты и пороги поиска 0, потому что в тестах эмбеддинги заменены хэш-векторами.
+name: mock
+description: "Конфигурация для имитатора LLM: make test и проверки сбоев без платных вызовов"
+
+model:
+  # Адрес и ключ берутся из окружения (LLM_BASE_URL, LLM_API_KEY); здесь только модель и параметры
+  model: mock/agent-model
+  temperature: 0.2
+  top_p: 1.0
+  seed: 42
+  max_output_tokens: 700
+  # Верхняя оценка тарифа закрепленных провайдеров (для проверки бюджета ДО запроса).
+  # Фактическая стоимость берется из usage.cost ответа OpenRouter.
+  pricing:
+    currency: USD
+    input_per_mtok: 0.098
+    output_per_mtok: 0.294
+    source: "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1017/endpoints (deepinfra/fp8, cohere/fp8)"
+    date: "2026-12-07"
+
+prompts:
+  system: prompts/system_v2.md
+
+retrieval:
+  corpus: main
+  embedding_model: intfloat/multilingual-e5-large
+  chunk_max_chars: 600
+  chunk_overlap_sentences: 1
+  top_k: 4
+  # Нижняя граница сходства (косинус e5). Порог только отсекает явный шум,
+  # наличие ответа в тексте проверяет модель по правилам подсказки.
+  min_score: 0.0
+
+memory:
+  top_k: 3
+  min_score: 0.0
+
+context:
+  # Бюджет входа одного вызова LLM (оценка токенов локально, ~3.2 символа на токен для русского)
+  max_input_tokens: 6000
+  history_max_messages: 12
+  chars_per_token: 3.2
+
+budgets:
+  # Итераций цикла агента
+  max_steps: 6
+  # Попыток вызова LLM на пользовательский запрос, включая повторы
+  max_llm_calls: 6
+  max_tool_calls: 8
+  # Одинаковое имя и аргументы инструмента
+  max_identical_tool_calls: 2
+  # Общий срок запроса с момента приема
+  max_request_seconds: 20
+  # Оценка до каждой попытки; фактическая стоимость известна только после ответа
+  max_cost_usd: 0.01
+  max_output_tokens_per_request: 2400
+  min_output_tokens_per_call: 200
+  # Одновременных вызовов LLM на процесс приложения
+  llm_max_concurrency: 4
+  max_user_message_chars: 4000
+
+timeouts:
+  llm_connect_s: 5
+  llm_first_chunk_s: 2
+  llm_idle_s: 2
+  tool_s: 2
+
+retries:
+  llm_max_attempts: 3
+  llm_backoff_base_s: 0.1
+  llm_backoff_max_s: 1
+  tool_max_attempts: 2

@@ -1,0 +1,92 @@
+# Конфигурация агента baseline. Все, что влияет на поведение агента, задается здесь и
+# попадает в config_version каждого запроса (хэш этого файла + текст подсказки + схема инструментов).
+name: baseline
+description: "Базовая версия: поиск по базе знаний как инструмент, запрос к поиску формулирует модель"
+
+model:
+  # Адрес и ключ берутся из окружения (LLM_BASE_URL, LLM_API_KEY); здесь только модель и параметры
+  model: deepseek/deepseek-v4.1-flash-1017
+  # Просим OpenRouter закрепить провайдеров (для повторяемости); шлюз соблюдает это не всегда,
+  # фактический провайдер каждого вызова пишется в llm_calls.provider
+  provider_routing:
+    order: ["deepinfra/fp8", "cohere/fp8"]
+    allow_fallbacks: false
+    require_parameters: true
+  temperature: 0.2
+  top_p: 1.0
+  seed: 42
+  max_output_tokens: 700
+  reasoning: {enabled: false}
+  # Шлюз не гарантирует закрепление провайдера (provider_routing соблюдается не всегда),
+  # а цены провайдеров этой модели различаются до 10 раз. Поэтому проверка бюджета ДО вызова
+  # использует потолок, покрывающий обычные (не fast) эндпоинты, а фактическая стоимость
+  # берется из usage.cost ответа (известна только после вызова).
+  pricing:
+    currency: USD
+    input_per_mtok: 0.30
+    output_per_mtok: 1.20
+    reference: "deepinfra/fp8 0.098/0.294; cohere/fp8 0.045/0.27; morph/fp8 0.059/0.52; makora/fp8 0.15/0.80"
+    source: "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1017/endpoints"
+    date: "2026-12-08"
+
+prompts:
+  system: prompts/system_v2.md
+
+retrieval:
+  corpus: main
+  embedding_model: intfloat/multilingual-e5-large
+  chunk_max_chars: 600
+  chunk_overlap_sentences: 1
+  top_k: 4
+  # Нижняя граница сходства (косинус e5). Порог только отсекает явный шум,
+  # наличие ответа в тексте проверяет модель по правилам подсказки.
+  min_score: 0.78
+  # Поиск только по решению модели (инструмент search_knowledge)
+  prefetch: false
+
+memory:
+  # Личная память пользователя мала, а оценки e5 у нужных и лишних фактов перекрываются
+  # (нужные 0.75-0.83, лишние 0.75-0.79), поэтому порог 0.75 отбрасывал нужные факты
+  # (например, "я работаю на Linux" для вопроса об установке клиента: 0.7497).
+  # Берем до 5 собственных фактов по убыванию сходства; порог 0.5 только отсекает явный мусор.
+  # Чужие и удаленные факты отсекаются сверкой с PostgreSQL, а не порогом.
+  top_k: 5
+  min_score: 0.5
+
+context:
+  # Бюджет входа одного вызова LLM (оценка токенов локально, ~3.2 символа на токен для русского)
+  max_input_tokens: 6000
+  history_max_messages: 12
+  chars_per_token: 3.2
+
+budgets:
+  # Итераций цикла агента
+  max_steps: 6
+  # Попыток вызова LLM на пользовательский запрос, включая повторы (учитываются до отправки)
+  max_llm_calls: 6
+  max_tool_calls: 8
+  # Одинаковое имя и аргументы инструмента
+  max_identical_tool_calls: 2
+  # Общий срок запроса с момента приема: очередь к LLM, повторы, поиск, память, инструменты
+  max_request_seconds: 60
+  # Проверяется до каждой попытки по потолку тарифа; фактическая стоимость известна только после ответа
+  max_cost_usd: 0.02
+  # Выходных токенов на весь запрос; max_tokens вызова не больше остатка
+  max_output_tokens_per_request: 2400
+  # Если остаток меньше, новый вызов не начинается (limit_exceeded: output_budget)
+  min_output_tokens_per_call: 200
+  # Одновременных вызовов LLM на процесс приложения
+  llm_max_concurrency: 4
+  max_user_message_chars: 4000
+
+timeouts:
+  llm_connect_s: 5
+  llm_first_chunk_s: 25
+  llm_idle_s: 20
+  tool_s: 5
+
+retries:
+  llm_max_attempts: 3
+  llm_backoff_base_s: 0.5
+  llm_backoff_max_s: 8
+  tool_max_attempts: 2

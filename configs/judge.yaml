@@ -1,0 +1,15 @@
+# LLM-судья для смысловой оценки ответов. Модель другого семейства, чем модель агента,
+# чтобы снизить самосогласие. Затраты судьи учитываются отдельно от затрат агента.
+name: judge
+model: anthropic/claude-haiku-5.5
+# temperature не передается: для этой модели параметр устарел (шлюз отвечает 400)
+temperature: null
+max_output_tokens: 2000
+prompt: prompts/judge_v2.md
+pricing:
+  currency: USD
+  input_per_mtok: 0.10
+  output_per_mtok: 0.50
+  # Шлюз не возвращает usage.cost для этой модели: стоимость судьи считается по этому тарифу (оценка)
+  source: "поле pricing модели anthropic/claude-haiku-5.5 в /models OpenAI-совместимого шлюза"
+  date: "2026-12-08"
