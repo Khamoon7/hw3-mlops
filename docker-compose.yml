@@ -1,0 +1,122 @@
+# ДЗ 3: агент поддержки NimbusDesk. Имя проекта фиксировано: make clean удаляет только его тома.
+name: nimbus-hw3
+
+x-app-env: &app-env
+  APP_DB_DSN: postgresql://nimbus:${POSTGRES_PASSWORD:-nimbus}@postgres:5432/nimbus_app
+  DOMAIN_DB_DSN: postgresql://nimbus:${POSTGRES_PASSWORD:-nimbus}@postgres:5432/nimbus_domain
+  QDRANT_URL: http://qdrant:6333
+  DOMAIN_API_URL: http://domain-api:8081
+  APP_URL: http://app:8080
+  OTLP_ENDPOINT: http://phoenix:6006/v1/traces
+  TRACE_DIR: /app/runs/traces
+  EMBEDDING_CACHE: /models
+  HF_HUB_DISABLE_XET: "1"
+  AGENT_CONFIG: ${AGENT_CONFIG:-baseline}
+  LLM_BASE_URL: ${LLM_BASE_URL:-https://openrouter.ai/api/v1}
+  LLM_API_KEY: ${LLM_API_KEY:-}
+  SERVICE_TOKEN: ${SERVICE_TOKEN:?SERVICE_TOKEN не задан, выполните make env}
+  ADMIN_TOKEN: ${ADMIN_TOKEN:?ADMIN_TOKEN не задан, выполните make env}
+  TOKEN_ALICE: ${TOKEN_ALICE:-}
+  TOKEN_ANTON: ${TOKEN_ANTON:-}
+  TOKEN_OLGA: ${TOKEN_OLGA:-}
+  TOKEN_BORIS: ${TOKEN_BORIS:-}
+  # Версия кода для meta.json прогонов; задает make (git rev-parse), в контейнере git нет
+  GIT_REVISION: ${GIT_REVISION:-}
+
+services:
+  postgres:
+    image: postgres:17.12
+    environment:
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nimbus}
+      POSTGRES_DB: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres-init.sh:/docker-entrypoint-initdb.d/10-init.sh:ro
+    ports: ["127.0.0.1:55432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nimbus -d nimbus_domain"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    volumes:
+      - qdrant_data:/qdrant/storage
+    ports: ["127.0.0.1:6333:6333"]
+    restart: unless-stopped
+
+  phoenix:
+    image: arizephoenix/phoenix:version-22.1.0
+    environment:
+      PHOENIX_WORKING_DIR: /mnt/data
+      # Учебный стенд: порт открыт только на localhost, поэтому вход отключен.
+      # Телеметрия и встроенный ассистент Phoenix (bash, веб, GitHub) не нужны и выключены.
+      PHOENIX_ENABLE_AUTH: "false"
+      PHOENIX_TELEMETRY_ENABLED: "false"
+      PHOENIX_DISABLE_AGENT_ASSISTANT: "true"
+      PHOENIX_AGENTS_DISABLE_BASH: "true"
+      PHOENIX_AGENTS_DISABLE_WEB_ACCESS: "true"
+      PHOENIX_AGENTS_DISABLE_GITHUB: "true"
+    volumes:
+      - phoenix_data:/mnt/data
+    ports: ["127.0.0.1:6006:6006"]
+    restart: unless-stopped
+
+  domain-api:
+    build: .
+    image: nimbus-hw3:dev
+    command: ["uvicorn", "nimbus.domain.main:app", "--host", "0.0.0.0", "--port", "8081"]
+    environment: *app-env
+    depends_on:
+      postgres: {condition: service_healthy}
+    ports: ["127.0.0.1:8081:8081"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8081/health', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  app:
+    image: nimbus-hw3:dev
+    command: ["uvicorn", "nimbus.app.main:app", "--host", "0.0.0.0", "--port", "8080", "--timeout-graceful-shutdown", "5"]
+    environment: *app-env
+    volumes:
+      - models_cache:/models
+      - ./runs:/app/runs
+      - ./configs:/app/configs:ro
+    depends_on:
+      postgres: {condition: service_healthy}
+      domain-api: {condition: service_healthy}
+      qdrant: {condition: service_started}
+      phoenix: {condition: service_started}
+    ports: ["127.0.0.1:8080:8080"]
+    restart: unless-stopped
+
+  # Одноразовые команды: seed, тесты, оценка, нагрузка, CLI (docker compose run --rm tools ...)
+  tools:
+    image: nimbus-hw3:dev
+    profiles: ["tools"]
+    environment: *app-env
+    volumes:
+      - models_cache:/models
+      - ./runs:/app/runs
+      - ./configs:/app/configs:ro
+      - ./src:/app/src:ro
+      - ./tests:/app/tests:ro
+      - ./eval:/app/eval:ro
+      - ./data:/app/data:ro
+      - ./reports:/app/reports
+      - ./Makefile:/app/Makefile:ro
+    depends_on:
+      postgres: {condition: service_healthy}
+      domain-api: {condition: service_healthy}
+
+volumes:
+  pgdata:
+  qdrant_data:
+  phoenix_data:
+  models_cache:
