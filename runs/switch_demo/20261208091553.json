@@ -1,0 +1,133 @@
+{
+  "namespace": "demo-switch-20261208091553",
+  "conversation_id": "c2efa9b8-dcd3-4a75-9b7e-3b63dcec0846",
+  "ok": true,
+  "requests": [
+    {
+      "question": "Какой максимальный размер одного файла на тарифе Team?",
+      "request_id": "a024a867-2d21-40f9-8701-7d097b91956b",
+      "config_name": "baseline",
+      "config_version": "baseline-400cfa4f4b",
+      "status": "completed",
+      "trace_id": "fd553e5e6961a7eab23c5d000b1e0cb6"
+    },
+    {
+      "question": "А сколько дней хранится корзина на этом тарифе?",
+      "request_id": "8d089c25-a6e4-4973-a6d3-239ece3cffca",
+      "config_name": "candidate",
+      "config_version": "candidate-410f9b6177",
+      "status": "completed",
+      "trace_id": "6089480240e59eae092cbb096fb5eccc"
+    },
+    {
+      "question": "Напомни коротко, о каких двух ограничениях мы говорили в этом диалоге?",
+      "request_id": "9029fcf9-ba62-402c-9a9a-9f2ed9dd419f",
+      "config_name": "baseline",
+      "config_version": "baseline-400cfa4f4b",
+      "status": "completed",
+      "trace_id": "b462f8e111ec8e230c39cd09108150a7"
+    }
+  ],
+  "messages": [
+    {
+      "id": 3574,
+      "request_id": "a024a867-2d21-40f9-8701-7d097b91956b",
+      "role": "user",
+      "content": "Какой максимальный размер одного файла на тарифе Team?",
+      "status": "final",
+      "sources": [],
+      "created_at": "2026-12-08T09:15:54.862307+00:00"
+    },
+    {
+      "id": 3575,
+      "request_id": "a024a867-2d21-40f9-8701-7d097b91956b",
+      "role": "assistant",
+      "content": "На тарифе Team максимальный размер одного файла — 1024 МиБ (1 ГиБ), граница включается [upload_limits v2].\n\nУчтите: это лимит на файл, он проверяется отдельно от суммарной квоты хранилища (у Team — 500 ГиБ) [storage_quota v1]. Если вы спрашивали про тариф вашей организации, могу проверить фактический тариф.",
+      "status": "final",
+      "sources": [
+        {
+          "version": 2,
+          "chunk_ids": [
+            "main:upload_limits:v2:c0"
+          ],
+          "document_id": "upload_limits"
+        },
+        {
+          "version": 1,
+          "chunk_ids": [
+            "main:storage_quota:v1:c0"
+          ],
+          "document_id": "storage_quota"
+        }
+      ],
+      "created_at": "2026-12-08T09:15:57.468663+00:00"
+    },
+    {
+      "id": 3576,
+      "request_id": "8d089c25-a6e4-4973-a6d3-239ece3cffca",
+      "role": "user",
+      "content": "А сколько дней хранится корзина на этом тарифе?",
+      "status": "final",
+      "sources": [],
+      "created_at": "2026-12-08T09:16:02.520943+00:00"
+    },
+    {
+      "id": 3577,
+      "request_id": "8d089c25-a6e4-4973-a6d3-239ece3cffca",
+      "role": "assistant",
+      "content": "На тарифе Team корзина хранит удалённые файлы 30 дней [deleted_retention v2]. После истечения срока восстановление средствами NimbusDesk недоступно, а ручная окончательная очистка корзины лишает возможности восстановления раньше срока [deleted_retention v2].",
+      "status": "final",
+      "sources": [
+        {
+          "version": 2,
+          "chunk_ids": [
+            "main:deleted_retention:v2:c0"
+          ],
+          "document_id": "deleted_retention"
+        }
+      ],
+      "created_at": "2026-12-08T09:16:03.120530+00:00"
+    },
+    {
+      "id": 3578,
+      "request_id": "9029fcf9-ba62-402c-9a9a-9f2ed9dd419f",
+      "role": "user",
+      "content": "Напомни коротко, о каких двух ограничениях мы говорили в этом диалоге?",
+      "status": "final",
+      "sources": [],
+      "created_at": "2026-12-08T09:16:07.313424+00:00"
+    },
+    {
+      "id": 3579,
+      "request_id": "9029fcf9-ba62-402c-9a9a-9f2ed9dd419f",
+      "role": "assistant",
+      "content": "Два ограничения по тарифу Team:\n\n1. **Размер одного файла** — до 1024 МиБ (1 ГиБ), граница включается; проверяется отдельно от общей квоты хранилища (500 ГиБ) [upload_limits v2, storage_quota v1].\n2. **Хранение корзины** — 30 дней; после этого восстановление недоступно, а ручная окончательная очистка отменяет возможность восстановления раньше срока [deleted_retention v2].",
+      "status": "final",
+      "sources": [],
+      "created_at": "2026-12-08T09:16:09.423811+00:00"
+    }
+  ],
+  "switches": [
+    {
+      "id": 19,
+      "from_config": "candidate",
+      "to_config": "baseline",
+      "to_version": "baseline-400cfa4f4b",
+      "at": "2026-12-08T09:16:03.525145+00:00"
+    },
+    {
+      "id": 18,
+      "from_config": "baseline",
+      "to_config": "candidate",
+      "to_version": "candidate-410f9b6177",
+      "at": "2026-12-08T09:15:57.920064+00:00"
+    },
+    {
+      "id": 17,
+      "from_config": "candidate",
+      "to_config": "baseline",
+      "to_version": "baseline-400cfa4f4b",
+      "at": "2026-12-08T09:13:36.623570+00:00"
+    }
+  ]
+}

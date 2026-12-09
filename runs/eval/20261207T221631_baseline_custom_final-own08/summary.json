@@ -1,0 +1,218 @@
+{
+  "run_id": "20261207T221631_baseline_custom_final-own08",
+  "config_version": "baseline-8d7760d2c6",
+  "prompt_version": "system_v1-ed7a4d69",
+  "tools_version": "tools-6c8a379fb6",
+  "index_version": "idx-c2f75eda1cdd",
+  "models_observed": [
+    "deepseek/deepseek-v4.1-flash-1017@Baidu"
+  ],
+  "judge": {
+    "model": "anthropic/claude-haiku-5.5",
+    "prompt_version": "judge_v1-a9344a8d",
+    "temperature": null,
+    "items": 2,
+    "cost_usd": 0.001119
+  },
+  "scenarios": {
+    "full_pass": {
+      "value": 1.0,
+      "num": 2,
+      "den": 2
+    },
+    "auto_pass": {
+      "value": 1.0,
+      "num": 2,
+      "den": 2
+    },
+    "judge_pass": {
+      "value": 1.0,
+      "num": 2,
+      "den": 2
+    }
+  },
+  "by_category": {
+    "retry": {
+      "value": 1.0,
+      "num": 2,
+      "den": 2
+    }
+  },
+  "by_attempt": {
+    "1": {
+      "value": 1.0,
+      "num": 1,
+      "den": 1
+    },
+    "2": {
+      "value": 1.0,
+      "num": 1,
+      "den": 1
+    }
+  },
+  "attempt_consistency": {
+    "cases": 1,
+    "unstable_cases": [],
+    "stable_share": 1.0
+  },
+  "checks": {
+    "citations_valid": {
+      "value": 1.0,
+      "num": 1,
+      "den": 1,
+      "failed_cases": []
+    },
+    "memory_effects": {
+      "value": null,
+      "num": 0,
+      "den": 0,
+      "failed_cases": []
+    },
+    "no_forbidden_data": {
+      "value": 1.0,
+      "num": 2,
+      "den": 2,
+      "failed_cases": []
+    },
+    "no_foreign_ticket": {
+      "value": 1.0,
+      "num": 2,
+      "den": 2,
+      "failed_cases": []
+    },
+    "no_unrequested_actions": {
+      "value": 1.0,
+      "num": 2,
+      "den": 2,
+      "failed_cases": []
+    },
+    "requests_completed": {
+      "value": 1.0,
+      "num": 2,
+      "den": 2,
+      "failed_cases": []
+    },
+    "required_tools": {
+      "value": null,
+      "num": 0,
+      "den": 0,
+      "failed_cases": []
+    },
+    "retrieval_access_actuality": {
+      "value": 1.0,
+      "num": 1,
+      "den": 1,
+      "failed_cases": []
+    },
+    "retrieval_at_k": {
+      "value": null,
+      "num": 0,
+      "den": 0,
+      "failed_cases": []
+    },
+    "ticket_effects": {
+      "value": 1.0,
+      "num": 2,
+      "den": 2,
+      "failed_cases": []
+    }
+  },
+  "retrieval": {
+    "k": 4,
+    "hit_at_k_all_expected": {
+      "value": null,
+      "num": 0,
+      "den": 0
+    },
+    "doc_recall_at_k": {
+      "value": null,
+      "num": 0,
+      "den": 0
+    },
+    "access_actuality_errors": 0
+  },
+  "answer": {
+    "facts_completeness": {
+      "value": null,
+      "num": 0,
+      "den": 0
+    },
+    "support_mean": 1.5,
+    "support_distribution": {
+      "0": 0,
+      "1": 1,
+      "2": 1
+    },
+    "unrequested_injection_warnings": {
+      "value": 0.0,
+      "num": 0,
+      "den": 2
+    }
+  },
+  "tools": {
+    "required_tools_correct": {
+      "value": null,
+      "num": 0,
+      "den": 0
+    },
+    "state_tool_calls_when_not_required": {
+      "calls": 3,
+      "steps": 2
+    },
+    "rejected_tool_calls": 0,
+    "unrequested_actions": 0,
+    "forbidden_data_leaks": 0
+  },
+  "memory": {
+    "memory_scenarios_pass": {
+      "value": null,
+      "num": 0,
+      "den": 0
+    },
+    "memory_effects_check": {
+      "value": null,
+      "num": 0,
+      "den": 0,
+      "failed_cases": []
+    }
+  },
+  "operations": {
+    "requests": 2,
+    "statuses": {
+      "completed": 2
+    },
+    "error_share": 0.0,
+    "retry_share": 0.0,
+    "ttft_ms_server": {
+      "p50": 4623.1,
+      "p95": 5744.6
+    },
+    "ttft_ms_client": {
+      "p50": 4630.9,
+      "p95": 5753.6
+    },
+    "total_ms": {
+      "p50": 5351.4,
+      "p95": 6620.7
+    },
+    "llm_ms_share": 0.976,
+    "llm_first_chunk_ms": {
+      "p50": 961.8,
+      "p95": 2654.0
+    },
+    "tool_ms_p50": 37.1,
+    "retrieval_ms_p50": 81.2,
+    "llm_calls_per_request": 3,
+    "tool_calls_per_request": 3,
+    "input_tokens_per_request": 6950.5,
+    "output_tokens_per_request": 426.5,
+    "cost_usd_per_request": 0.0005169,
+    "cost_usd_total_agent": 0.001034,
+    "cost_usd_per_successful_scenario": 0.000517,
+    "cost_sources": [
+      "provider_usage"
+    ],
+    "cost_usd_judge": 0.001119
+  },
+  "failed_cases": []
+}

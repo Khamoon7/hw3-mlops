@@ -1,0 +1,127 @@
+{
+  "corpus": "doc_update_3cbfb1",
+  "query": "Какой максимальный размер файла на Team?",
+  "at": "2026-12-07T22:23:06.292773+00:00",
+  "steps": [
+    {
+      "label": "загрузка v2",
+      "http_status": 200,
+      "response": {
+        "corpus": "doc_update_3cbfb1",
+        "documents": 1,
+        "chunks": 1,
+        "active_chunks": 1,
+        "index_version": "idx-6d6d40976604",
+        "collection": "kb__multilingual_e5_large"
+      }
+    },
+    {
+      "label": "поиск после v2",
+      "index_version": "idx-6d6d40976604",
+      "results": [
+        {
+          "document_id": "upload_limits",
+          "version": 2,
+          "score": 0.8946,
+          "decision": "included",
+          "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ"
+        }
+      ]
+    },
+    {
+      "label": "счетчики после v2",
+      "pg_chunks": [
+        {
+          "version": 2,
+          "active": true,
+          "n": 1
+        }
+      ],
+      "qdrant_points": 1,
+      "qdrant_active_points": 1
+    },
+    {
+      "label": "повторная загрузка v2",
+      "http_status": 200,
+      "response": {
+        "corpus": "doc_update_3cbfb1",
+        "documents": 1,
+        "chunks": 1,
+        "active_chunks": 1,
+        "index_version": "idx-6d6d40976604",
+        "collection": "kb__multilingual_e5_large"
+      }
+    },
+    {
+      "label": "счетчики после повтора v2",
+      "pg_chunks": [
+        {
+          "version": 2,
+          "active": true,
+          "n": 1
+        }
+      ],
+      "qdrant_points": 1,
+      "qdrant_active_points": 1
+    },
+    {
+      "label": "загрузка v3",
+      "http_status": 200,
+      "response": {
+        "corpus": "doc_update_3cbfb1",
+        "documents": 2,
+        "chunks": 2,
+        "active_chunks": 1,
+        "index_version": "idx-03a18be361a5",
+        "collection": "kb__multilingual_e5_large"
+      }
+    },
+    {
+      "label": "поиск после v3",
+      "index_version": "idx-03a18be361a5",
+      "results": [
+        {
+          "document_id": "upload_limits",
+          "version": 3,
+          "score": 0.8949,
+          "decision": "included",
+          "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 2048 МиБ, Business — 10240 МиБ"
+        }
+      ]
+    },
+    {
+      "label": "счетчики после v3",
+      "pg_chunks": [
+        {
+          "version": 2,
+          "active": false,
+          "n": 1
+        },
+        {
+          "version": 3,
+          "active": true,
+          "n": 1
+        }
+      ],
+      "qdrant_points": 2,
+      "qdrant_active_points": 1
+    },
+    {
+      "label": "v3 с другим текстом",
+      "http_status": 409,
+      "response": {
+        "error": {
+          "code": "document_version_conflict",
+          "message": "upload_limits v3: та же версия с другим содержимым"
+        }
+      }
+    }
+  ],
+  "checks": {
+    "no_duplicates_on_reindex": true,
+    "only_v3_in_search": true,
+    "v2_inactive": true,
+    "index_version_changed": true,
+    "same_version_conflict_rejected": true
+  }
+}

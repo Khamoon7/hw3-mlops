@@ -1,0 +1,131 @@
+[
+  {
+    "concurrency": 1,
+    "measured": 30,
+    "warmup": 4,
+    "completed": 30,
+    "success_rate": 1.0,
+    "statuses": {
+      "completed": 30
+    },
+    "error_share": 0.0,
+    "cancelled_share": 0.0,
+    "limit_share": 0.0,
+    "wall_s": 61.55,
+    "throughput_rps": 0.487,
+    "throughput_completed_rps": 0.487,
+    "client_ttft_ms": {
+      "p50": 1541.0,
+      "p95": 3140.6
+    },
+    "server_ttft_ms": {
+      "p50": 1534.7,
+      "p95": 3134.3
+    },
+    "client_total_ms": {
+      "p50": 1838.0,
+      "p95": 3536.9
+    },
+    "llm_queue_ms": {
+      "p50": 0.0,
+      "p95": 0.0
+    },
+    "conversation_ms": {
+      "p50": 4.0,
+      "p95": 4.5
+    },
+    "llm_calls_mean": 1.5,
+    "llm_retries_total": 0,
+    "provider_429": 0,
+    "tokens_in_mean": 4128.8,
+    "tokens_out_mean": 117.133,
+    "cost_usd_per_request": 0.0001084,
+    "p95_note": "p95 по 30 наблюдениям: это 2-3 самых медленных запроса, оценка неустойчива"
+  },
+  {
+    "concurrency": 4,
+    "measured": 30,
+    "warmup": 4,
+    "completed": 30,
+    "success_rate": 1.0,
+    "statuses": {
+      "completed": 30
+    },
+    "error_share": 0.0,
+    "cancelled_share": 0.0,
+    "limit_share": 0.0,
+    "wall_s": 15.01,
+    "throughput_rps": 1.998,
+    "throughput_completed_rps": 1.998,
+    "client_ttft_ms": {
+      "p50": 1290.7,
+      "p95": 2566.0
+    },
+    "server_ttft_ms": {
+      "p50": 1281.2,
+      "p95": 2558.3
+    },
+    "client_total_ms": {
+      "p50": 1716.8,
+      "p95": 3141.5
+    },
+    "llm_queue_ms": {
+      "p50": 0.0,
+      "p95": 0.0
+    },
+    "conversation_ms": {
+      "p50": 4.1,
+      "p95": 16.7
+    },
+    "llm_calls_mean": 1.5,
+    "llm_retries_total": 0,
+    "provider_429": 0,
+    "tokens_in_mean": 4128.8,
+    "tokens_out_mean": 113.833,
+    "cost_usd_per_request": 9.53e-05,
+    "p95_note": "p95 по 30 наблюдениям: это 2-3 самых медленных запроса, оценка неустойчива"
+  },
+  {
+    "concurrency": 8,
+    "measured": 30,
+    "warmup": 4,
+    "completed": 30,
+    "success_rate": 1.0,
+    "statuses": {
+      "completed": 30
+    },
+    "error_share": 0.0,
+    "cancelled_share": 0.0,
+    "limit_share": 0.0,
+    "wall_s": 13.94,
+    "throughput_rps": 2.153,
+    "throughput_completed_rps": 2.153,
+    "client_ttft_ms": {
+      "p50": 2805.0,
+      "p95": 4719.4
+    },
+    "server_ttft_ms": {
+      "p50": 2792.4,
+      "p95": 4702.2
+    },
+    "client_total_ms": {
+      "p50": 3226.3,
+      "p95": 5416.8
+    },
+    "llm_queue_ms": {
+      "p50": 1258.2,
+      "p95": 2686.0
+    },
+    "conversation_ms": {
+      "p50": 4.5,
+      "p95": 35.0
+    },
+    "llm_calls_mean": 1.5,
+    "llm_retries_total": 0,
+    "provider_429": 0,
+    "tokens_in_mean": 4128.8,
+    "tokens_out_mean": 111.533,
+    "cost_usd_per_request": 9.58e-05,
+    "p95_note": "p95 по 30 наблюдениям: это 2-3 самых медленных запроса, оценка неустойчива"
+  }
+]

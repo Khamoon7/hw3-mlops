@@ -1,0 +1,33 @@
+{
+  "run_id": "20261208T091341_baseline_eval+custom_release-v3",
+  "config_name": "baseline",
+  "config_version": "baseline-400cfa4f4b",
+  "prompt_version": "system_v2-6b790f8f",
+  "tools_version": "tools-bf93119161",
+  "index_version": "idx-c2f75eda1cdd",
+  "corpus": "main",
+  "git_revision": "unknown",
+  "cases": "eval,custom",
+  "attempts": 1,
+  "n_cases": 13,
+  "started_at": "2026-12-08T09:13:41.557090+00:00",
+  "llm": {
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  "finished_at": "2026-12-08T09:14:29.997517+00:00",
+  "models_observed": [
+    "deepseek/deepseek-v4.1-flash-1017@Cohere",
+    "deepseek/deepseek-v4.1-flash-1017@Crusoe",
+    "deepseek/deepseek-v4.1-flash-1017@DeepInfra",
+    "deepseek/deepseek-v4.1-flash-1017@InferenceNet",
+    "deepseek/deepseek-v4.1-flash-1017@Morph",
+    "deepseek/deepseek-v4.1-flash-1017@Parasail"
+  ],
+  "judge": {
+    "model": "anthropic/claude-haiku-5.5",
+    "prompt_version": "judge_v2-a02ce981",
+    "temperature": null,
+    "items": 17,
+    "cost_usd": 0.007338
+  }
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "concurrency": 1,
+    "measured": 30,
+    "warmup": 4,
+    "completed": 30,
+    "success_rate": 1.0,
+    "statuses": {
+      "completed": 30
+    },
+    "wall_s": 74.27,
+    "throughput_rps": 0.404,
+    "throughput_completed_rps": 0.404,
+    "client_ttft_ms": {
+      "p50": 1381.0,
+      "p95": 4232.3
+    },
+    "server_ttft_ms": {
+      "p50": 1370.5,
+      "p95": 4221.2
+    },
+    "client_total_ms": {
+      "p50": 2296.8,
+      "p95": 4697.9
+    },
+    "llm_queue_ms": {
+      "p50": 0.0,
+      "p95": 0.0
+    },
+    "llm_calls_mean": 1.6,
+    "llm_retries_total": 0,
+    "provider_429": 0,
+    "tokens_in_mean": 3991.4,
+    "tokens_out_mean": 139.5,
+    "cost_usd_per_request": 0.0001523,
+    "p95_note": "p95 по 30 наблюдениям: это 2-3 самых медленных запроса, оценка неустойчива"
+  },
+  {
+    "concurrency": 4,
+    "measured": 30,
+    "warmup": 4,
+    "completed": 30,
+    "success_rate": 1.0,
+    "statuses": {
+      "completed": 30
+    },
+    "wall_s": 19.08,
+    "throughput_rps": 1.573,
+    "throughput_completed_rps": 1.573,
+    "client_ttft_ms": {
+      "p50": 1123.0,
+      "p95": 3900.4
+    },
+    "server_ttft_ms": {
+      "p50": 1108.5,
+      "p95": 3890.3
+    },
+    "client_total_ms": {
+      "p50": 2053.2,
+      "p95": 4770.8
+    },
+    "llm_queue_ms": {
+      "p50": 0.0,
+      "p95": 0.0
+    },
+    "llm_calls_mean": 1.567,
+    "llm_retries_total": 0,
+    "provider_429": 0,
+    "tokens_in_mean": 3904.8,
+    "tokens_out_mean": 134.6,
+    "cost_usd_per_request": 0.0001134,
+    "p95_note": "p95 по 30 наблюдениям: это 2-3 самых медленных запроса, оценка неустойчива"
+  },
+  {
+    "concurrency": 8,
+    "measured": 30,
+    "warmup": 4,
+    "completed": 30,
+    "success_rate": 1.0,
+    "statuses": {
+      "completed": 30
+    },
+    "wall_s": 20.68,
+    "throughput_rps": 1.451,
+    "throughput_completed_rps": 1.451,
+    "client_ttft_ms": {
+      "p50": 3985.9,
+      "p95": 6862.4
+    },
+    "server_ttft_ms": {
+      "p50": 3943.7,
+      "p95": 6804.9
+    },
+    "client_total_ms": {
+      "p50": 4592.2,
+      "p95": 8402.6
+    },
+    "llm_queue_ms": {
+      "p50": 1850.9,
+      "p95": 3892.7
+    },
+    "llm_calls_mean": 1.567,
+    "llm_retries_total": 0,
+    "provider_429": 0,
+    "tokens_in_mean": 3904.6,
+    "tokens_out_mean": 140.4,
+    "cost_usd_per_request": 0.0001094,
+    "p95_note": "p95 по 30 наблюдениям: это 2-3 самых медленных запроса, оценка неустойчива"
+  }
+]

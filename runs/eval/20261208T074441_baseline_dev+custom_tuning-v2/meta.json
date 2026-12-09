@@ -1,0 +1,37 @@
+{
+  "run_id": "20261208T074441_baseline_dev+custom_tuning-v2",
+  "config_name": "baseline",
+  "config_version": "baseline-6910dd3b0e",
+  "prompt_version": "system_v2-50852b5d",
+  "tools_version": "tools-6c8a379fb6",
+  "index_version": "idx-c2f75eda1cdd",
+  "corpus": "main",
+  "git_revision": "unknown",
+  "cases": "dev,custom",
+  "attempts": 1,
+  "n_cases": 46,
+  "started_at": "2026-12-08T07:44:41.891073+00:00",
+  "llm": {
+    "model": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  "finished_at": "2026-12-08T07:47:07.256507+00:00",
+  "models_observed": [
+    "deepseek/deepseek-v4.1-flash-1017@Cohere",
+    "deepseek/deepseek-v4.1-flash-1017@Crusoe",
+    "deepseek/deepseek-v4.1-flash-1017@DeepInfra",
+    "deepseek/deepseek-v4.1-flash-1017@Doubleword",
+    "deepseek/deepseek-v4.1-flash-1017@InferenceNet",
+    "deepseek/deepseek-v4.1-flash-1017@Morph",
+    "deepseek/deepseek-v4.1-flash-1017@Parasail",
+    "deepseek/deepseek-v4.1-flash-1017@Pareto Inference",
+    "deepseek/deepseek-v4.1-flash-1017@Tenstorrent",
+    "deepseek/deepseek-v4.1-flash-1017@Venice"
+  ],
+  "judge": {
+    "model": "anthropic/claude-haiku-5.5",
+    "prompt_version": "judge_v1-a9344a8d",
+    "temperature": null,
+    "items": 52,
+    "cost_usd": 0.020858
+  }
+}

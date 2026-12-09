@@ -1,0 +1,133 @@
+{
+  "namespace": "demo-switch-20261209200751",
+  "conversation_id": "b429b3ec-2672-4482-9256-3f0899885f60",
+  "ok": true,
+  "requests": [
+    {
+      "question": "Какой максимальный размер одного файла на тарифе Team?",
+      "request_id": "8d2d4c7a-f922-402c-bf4c-1a03b05e41c4",
+      "config_name": "baseline",
+      "config_version": "baseline-33bf18ab47",
+      "status": "completed",
+      "trace_id": "5c4e84d22c2b07a6049523dceedb6385"
+    },
+    {
+      "question": "А сколько дней хранится корзина на этом тарифе?",
+      "request_id": "b9c9859f-7683-4bf1-bc96-fea3694179ca",
+      "config_name": "candidate",
+      "config_version": "candidate-2a50db9866",
+      "status": "completed",
+      "trace_id": "ee635784499e2b8065cb262edc6fd50e"
+    },
+    {
+      "question": "Напомни коротко, о каких двух ограничениях мы говорили в этом диалоге?",
+      "request_id": "a274efb8-1628-4850-b0dd-8c4239ee89ea",
+      "config_name": "baseline",
+      "config_version": "baseline-33bf18ab47",
+      "status": "completed",
+      "trace_id": "82f33a354edb931306c04ac209b8673e"
+    }
+  ],
+  "messages": [
+    {
+      "id": 5294,
+      "request_id": "8d2d4c7a-f922-402c-bf4c-1a03b05e41c4",
+      "role": "user",
+      "content": "Какой максимальный размер одного файла на тарифе Team?",
+      "status": "final",
+      "sources": [],
+      "created_at": "2026-12-09T20:07:57.808605+00:00"
+    },
+    {
+      "id": 5295,
+      "request_id": "8d2d4c7a-f922-402c-bf4c-1a03b05e41c4",
+      "role": "assistant",
+      "content": "На тарифе Team максимальный размер одного файла — 1024 МиБ (1 ГиБ), граница включается [upload_limits v2].\n\nУчтите: это лимит на файл, а суммарная квота хранилища проверяется отдельно (для Team — 500 ГиБ) [storage_quota v1]. Файл сверх лимита повторными попытками не загрузить — нужно уменьшить размер или сменить тариф.\n\nЕсли речь о вашей организации, могу проверить фактический тариф — скажите.",
+      "status": "final",
+      "sources": [
+        {
+          "version": 2,
+          "chunk_ids": [
+            "main:upload_limits:v2:c0"
+          ],
+          "document_id": "upload_limits"
+        },
+        {
+          "version": 1,
+          "chunk_ids": [
+            "main:storage_quota:v1:c0"
+          ],
+          "document_id": "storage_quota"
+        }
+      ],
+      "created_at": "2026-12-09T20:07:59.471645+00:00"
+    },
+    {
+      "id": 5296,
+      "request_id": "b9c9859f-7683-4bf1-bc96-fea3694179ca",
+      "role": "user",
+      "content": "А сколько дней хранится корзина на этом тарифе?",
+      "status": "final",
+      "sources": [],
+      "created_at": "2026-12-09T20:08:03.598847+00:00"
+    },
+    {
+      "id": 5297,
+      "request_id": "b9c9859f-7683-4bf1-bc96-fea3694179ca",
+      "role": "assistant",
+      "content": "На тарифе Team корзина хранит удалённые файлы 30 дней [deleted_retention v2]. После истечения срока восстановление средствами NimbusDesk недоступно, а ручная окончательная очистка корзины лишает возможности восстановления раньше срока [deleted_retention v2].\n\nЕсли нужен срок для вашей организации, могу проверить фактический тариф.",
+      "status": "final",
+      "sources": [
+        {
+          "version": 2,
+          "chunk_ids": [
+            "main:deleted_retention:v2:c0"
+          ],
+          "document_id": "deleted_retention"
+        }
+      ],
+      "created_at": "2026-12-09T20:08:05.115377+00:00"
+    },
+    {
+      "id": 5298,
+      "request_id": "a274efb8-1628-4850-b0dd-8c4239ee89ea",
+      "role": "user",
+      "content": "Напомни коротко, о каких двух ограничениях мы говорили в этом диалоге?",
+      "status": "final",
+      "sources": [],
+      "created_at": "2026-12-09T20:08:09.562349+00:00"
+    },
+    {
+      "id": 5299,
+      "request_id": "a274efb8-1628-4850-b0dd-8c4239ee89ea",
+      "role": "assistant",
+      "content": "Два ограничения по тарифу Team:\n\n1. **Размер одного файла** — до 1024 МиБ (1 ГиБ), граница включается; отдельно действует суммарная квота хранилища 500 ГиБ [upload_limits v2; storage_quota v1].\n2. **Хранение корзины** — 30 дней; после этого восстановление недоступно, а ручная окончательная очистка лишает возможности восстановить раньше срока [deleted_retention v2].\n\nОба значения — из документации по тарифу Team; фактический тариф вашей организации я не проверял.",
+      "status": "final",
+      "sources": [],
+      "created_at": "2026-12-09T20:08:12.032058+00:00"
+    }
+  ],
+  "switches": [
+    {
+      "id": 29,
+      "from_config": "candidate",
+      "to_config": "baseline",
+      "to_version": "baseline-33bf18ab47",
+      "at": "2026-12-09T20:08:05.580348+00:00"
+    },
+    {
+      "id": 28,
+      "from_config": "baseline",
+      "to_config": "candidate",
+      "to_version": "candidate-2a50db9866",
+      "at": "2026-12-09T20:07:59.740879+00:00"
+    },
+    {
+      "id": 27,
+      "from_config": "candidate",
+      "to_config": "baseline",
+      "to_version": "baseline-33bf18ab47",
+      "at": "2026-12-09T20:07:53.911583+00:00"
+    }
+  ]
+}

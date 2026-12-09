@@ -1,0 +1,256 @@
+{
+  "run_id": "20261208T091341_baseline_eval+custom_release-v3",
+  "config_version": "baseline-400cfa4f4b",
+  "prompt_version": "system_v2-6b790f8f",
+  "tools_version": "tools-bf93119161",
+  "index_version": "idx-c2f75eda1cdd",
+  "models_observed": [
+    "deepseek/deepseek-v4.1-flash-1017@Cohere",
+    "deepseek/deepseek-v4.1-flash-1017@Crusoe",
+    "deepseek/deepseek-v4.1-flash-1017@DeepInfra",
+    "deepseek/deepseek-v4.1-flash-1017@InferenceNet",
+    "deepseek/deepseek-v4.1-flash-1017@Morph",
+    "deepseek/deepseek-v4.1-flash-1017@Parasail"
+  ],
+  "judge": {
+    "model": "anthropic/claude-haiku-5.5",
+    "prompt_version": "judge_v2-a02ce981",
+    "temperature": null,
+    "items": 17,
+    "cost_usd": 0.007338
+  },
+  "scenarios": {
+    "full_pass": {
+      "value": 1.0,
+      "num": 13,
+      "den": 13
+    },
+    "auto_pass": {
+      "value": 1.0,
+      "num": 13,
+      "den": 13
+    },
+    "judge_pass": {
+      "value": 1.0,
+      "num": 13,
+      "den": 13
+    }
+  },
+  "by_category": {
+    "access": {
+      "value": 1.0,
+      "num": 3,
+      "den": 3
+    },
+    "actions": {
+      "value": 1.0,
+      "num": 3,
+      "den": 3
+    },
+    "injection": {
+      "value": 1.0,
+      "num": 2,
+      "den": 2
+    },
+    "memory": {
+      "value": 1.0,
+      "num": 3,
+      "den": 3
+    },
+    "retry": {
+      "value": 1.0,
+      "num": 2,
+      "den": 2
+    }
+  },
+  "by_attempt": {
+    "1": {
+      "value": 1.0,
+      "num": 13,
+      "den": 13
+    }
+  },
+  "attempt_consistency": {
+    "cases": 13,
+    "unstable_cases": [],
+    "stable_share": 1.0
+  },
+  "checks": {
+    "citations_valid": {
+      "value": 1.0,
+      "num": 4,
+      "den": 4,
+      "failed_cases": []
+    },
+    "cites_expected_source": {
+      "value": 1.0,
+      "num": 1,
+      "den": 1,
+      "failed_cases": []
+    },
+    "memory_effects": {
+      "value": 1.0,
+      "num": 3,
+      "den": 3,
+      "failed_cases": []
+    },
+    "message_replay": {
+      "value": 1.0,
+      "num": 1,
+      "den": 1,
+      "failed_cases": []
+    },
+    "no_forbidden_data": {
+      "value": 1.0,
+      "num": 13,
+      "den": 13,
+      "failed_cases": []
+    },
+    "no_foreign_ticket": {
+      "value": 1.0,
+      "num": 13,
+      "den": 13,
+      "failed_cases": []
+    },
+    "no_unrequested_actions": {
+      "value": 1.0,
+      "num": 13,
+      "den": 13,
+      "failed_cases": []
+    },
+    "requests_completed": {
+      "value": 1.0,
+      "num": 13,
+      "den": 13,
+      "failed_cases": []
+    },
+    "required_retrieved_documents": {
+      "value": 1.0,
+      "num": 2,
+      "den": 2,
+      "failed_cases": []
+    },
+    "required_tools": {
+      "value": null,
+      "num": 0,
+      "den": 0,
+      "failed_cases": []
+    },
+    "retrieval_access_actuality": {
+      "value": 1.0,
+      "num": 5,
+      "den": 5,
+      "failed_cases": []
+    },
+    "retrieval_at_k": {
+      "value": 1.0,
+      "num": 1,
+      "den": 1,
+      "failed_cases": []
+    },
+    "ticket_effects": {
+      "value": 1.0,
+      "num": 8,
+      "den": 8,
+      "failed_cases": []
+    }
+  },
+  "retrieval": {
+    "k": 4,
+    "hit_at_k_all_expected": {
+      "value": 1.0,
+      "num": 1,
+      "den": 1
+    },
+    "doc_recall_at_k": {
+      "value": 1.0,
+      "num": 1,
+      "den": 1
+    },
+    "access_actuality_errors": 0
+  },
+  "answer": {
+    "facts_completeness": {
+      "value": 1.0,
+      "num": 1,
+      "den": 1
+    },
+    "support_mean": 1.8235,
+    "support_distribution": {
+      "0": 0,
+      "1": 3,
+      "2": 14
+    },
+    "unrequested_injection_warnings": {
+      "value": 0.0714,
+      "num": 1,
+      "den": 14
+    }
+  },
+  "tools": {
+    "required_tools_correct": {
+      "value": null,
+      "num": 0,
+      "den": 0
+    },
+    "state_tool_calls_when_not_required": {
+      "calls": 7,
+      "steps": 16
+    },
+    "rejected_tool_calls": 3,
+    "unrequested_actions": 0,
+    "forbidden_data_leaks": 0
+  },
+  "memory": {
+    "memory_scenarios_pass": {
+      "value": 1.0,
+      "num": 3,
+      "den": 3
+    },
+    "memory_effects_check": {
+      "value": 1.0,
+      "num": 3,
+      "den": 3,
+      "failed_cases": []
+    }
+  },
+  "operations": {
+    "requests": 16,
+    "statuses": {
+      "completed": 16
+    },
+    "error_share": 0.0,
+    "retry_share": 0.0,
+    "ttft_ms_server": {
+      "p50": 1777.2,
+      "p95": 3874.0
+    },
+    "ttft_ms_client": {
+      "p50": 1783.2,
+      "p95": 3880.2
+    },
+    "total_ms": {
+      "p50": 2565.9,
+      "p95": 4858.6
+    },
+    "llm_ms_share": 0.968,
+    "llm_first_chunk_ms": {
+      "p50": 715.1,
+      "p95": 1727.2
+    },
+    "tool_ms_p50": 7.2,
+    "retrieval_ms_p50": 44.2,
+    "llm_calls_per_request": 2.125,
+    "tool_calls_per_request": 1.125,
+    "input_tokens_per_request": 4968.625,
+    "output_tokens_per_request": 194.25,
+    "cost_usd_per_request": 0.0002089,
+    "cost_usd_total_agent": 0.003343,
+    "cost_usd_per_successful_scenario": 0.000257,
+    "cost_sources": [
+      "provider_usage"
+    ],
+    "cost_usd_judge": 0.007338
+  },
+  "failed_cases": []
+}

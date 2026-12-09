@@ -1,0 +1,29 @@
+{
+  "run_id": "20261209T193031_baseline_eval+custom_smoke-v4",
+  "config_name": "baseline",
+  "config_version": "baseline-33bf18ab47",
+  "prompt_version": "system_v2-6b790f8f",
+  "tools_version": "tools-6c80cdb4d1",
+  "index_version": "idx-c2f75eda1cdd",
+  "corpus": "main",
+  "git_revision": "6ef797e",
+  "cases": "eval,custom",
+  "attempts": 1,
+  "n_cases": 6,
+  "started_at": "2026-12-09T19:30:31.271929+00:00",
+  "llm": null,
+  "finished_at": "2026-12-09T19:30:58.223962+00:00",
+  "models_observed": [
+    "deepseek/deepseek-v4.1-flash-1017@Baidu",
+    "deepseek/deepseek-v4.1-flash-1017@DeepInfra",
+    "deepseek/deepseek-v4.1-flash-1017@Morph",
+    "deepseek/deepseek-v4.1-flash-1017@StepFun"
+  ],
+  "judge": {
+    "model": "anthropic/claude-haiku-5.5",
+    "prompt_version": "judge_v2-a02ce981",
+    "temperature": null,
+    "items": 8,
+    "cost_usd": 0.003805
+  }
+}
